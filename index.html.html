@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Date With Jasmeet ❤️</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+min-height:100vh;display:flex;align-items:center;justify-content:center;
+background:linear-gradient(135deg,#ff5f9e,#ff8dc7,#ffd7ea);
+overflow:hidden;
+}
+.card{
+width:min(92vw,420px);padding:24px;border-radius:24px;
+background:rgba(255,255,255,.2);backdrop-filter:blur(12px);
+color:white;text-align:center;position:relative;z-index:2;
+}
+.hidden{display:none}
+input,button{
+width:100%;padding:14px;margin-top:12px;border:none;border-radius:12px;
+font-size:16px;
+}
+button{background:white;color:#e91e63;font-weight:700}
+.row{position:relative;height:140px}
+#yes{width:120px}
+#no{position:absolute;width:120px;right:0;top:20px;background:#ff4d6d;color:white}
+.heart{position:fixed;top:-20px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh);opacity:0}}
+</style>
+</head>
+<body>
+<div id="p1" class="card">
+<h1>❤️ Date Invitation ❤️</h1>
+<input id="name" placeholder="Enter your name">
+<button onclick="nextPage()">Next</button>
+</div>
+
+<div id="p2" class="card hidden">
+<h2>Will you go out on a date with me?</h2>
+<div class="row">
+<button id="yes" onclick="datePage()">Yes ❤️</button>
+<button id="no" type="button">No 🙈</button>
+</div>
+</div>
+
+<div id="p3" class="card hidden">
+<h2>Choose Our Date</h2>
+<input type="date" id="date">
+<input type="time" id="time">
+<button onclick="finish()">Send</button>
+</div>
+
+<div id="p4" class="card hidden">
+<h2>💖 Confirmed 💖</h2>
+<div id="result"></div>
+</div>
+
+<script>
+let userName='';
+
+function show(id){
+ ['p1','p2','p3','p4'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+ document.getElementById(id).classList.remove('hidden');
+}
+
+function nextPage(){
+ const n=document.getElementById('name').value.trim();
+ if(!n){alert('Please enter your name');return;}
+ userName=n;
+ show('p2');
+}
+
+function datePage(){ show('p3'); burst(); }
+
+const no=document.getElementById('no');
+function dodge(){
+ no.style.left=(Math.random()*180)+'px';
+ no.style.top=(Math.random()*80)+'px';
+}
+no.addEventListener('pointerenter',dodge);
+no.addEventListener('touchstart',e=>{e.preventDefault();dodge();},{passive:false});
+
+function finish(){
+ const d=document.getElementById('date').value;
+ const t=document.getElementById('time').value;
+ if(!d||!t){alert('Choose date and time');return;}
+ document.getElementById('result').innerHTML=
+ 'Thank You <b>'+userName+'</b>..!!<br><br>Your date with Jasmeet is confirmed and he will pick you up on <b>'+d+'</b> at <b>'+t+'</b>.';
+ show('p4'); burst();
+}
+
+function heart(){
+ const h=document.createElement('div');
+ h.className='heart';
+ h.innerHTML='❤️';
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(14+Math.random()*18)+'px';
+ h.style.animationDuration=(4+Math.random()*4)+'s';
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),8000);
+}
+function burst(){ for(let i=0;i<25;i++) setTimeout(heart,i*70); }
+setInterval(heart,500);
+</script>
+</body>
+</html>
